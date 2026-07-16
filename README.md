@@ -48,6 +48,15 @@ src/
 - Investor Relations hub + 6 subpages, legal/resources pages, HTML sitemap
 - `sitemap.xml` + `robots.txt` (generated), custom 404, and a Framer-Motion route-transition + scroll-reveal system (reduced-motion aware)
 
-**32 routes**, all statically prerendered. The cinematic hero and product-world scene system arrive in a later phase per the audit plan.
+**32 routes**, all statically prerendered.
 
 > Pages whose authoritative text is business-owned (investor-relations documents, legal policies, full CSR write-ups) use a clearly-marked "content pending" placeholder so nothing 404s while the real content is supplied.
+
+**Phase 4 — Immersive homepage (in progress):** the cinematic visual system, built with a lightweight 2.5D approach (no WebGL/Three.js) per the audit's performance strategy:
+
+- **Cinematic hero** — layered depth with pointer parallax (mouse only) and an animated concrete-particle Canvas backdrop
+- **Product-world selector** — keyboard-accessible tablist that transitions scene tint + featured copy per solution
+- **Scroll-driven production process** — GSAP ScrollTrigger narrative from raw materials to precision pour
+- **Global smooth scroll** — Lenis, synced to GSAP, disabled on touch/reduced-motion
+
+Every animated section is **reduced-motion aware** (static fallback), keeps its content as real server-rendered DOM (SEO-readable), and applies performance guards (DPR cap, viewport-paused canvas, touch/coarse-pointer opt-outs). Added deps: `framer-motion`, `gsap`, `lenis` — all pure-JS (WDAC-safe).

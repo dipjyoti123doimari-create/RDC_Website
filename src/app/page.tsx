@@ -3,58 +3,16 @@ import { Section } from "@/components/ui/Section";
 import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/ui/Reveal";
 import { CTASection } from "@/components/ui/CTASection";
+import { CinematicHero } from "@/components/hero/CinematicHero";
+import { ProductWorld } from "@/components/ProductWorld";
+import { ProcessScroll } from "@/components/ProcessScroll";
 import { companyFacts, capabilities } from "@/content/company";
 import { products } from "@/content/products";
 
 export default function Home() {
   return (
     <>
-      {/* Hero — placeholder for the Phase 4 cinematic scene system */}
-      <section className="relative overflow-hidden border-b border-border">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 -z-10"
-          style={{
-            background:
-              "radial-gradient(120% 80% at 50% 0%, var(--surface-muted) 0%, var(--background) 60%)",
-          }}
-        />
-        <Container>
-          <div className="flex flex-col items-start gap-8 py-24 sm:py-32 lg:py-40">
-            <span className="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3 py-1 text-xs font-medium uppercase tracking-wider text-foreground/60">
-              <span className="h-1.5 w-1.5 rounded-full bg-accent" />
-              We Promise, We Deliver
-            </span>
-
-            <h1 className="max-w-4xl text-balance text-4xl font-semibold leading-[1.05] tracking-tight sm:text-6xl lg:text-7xl">
-              Shaping India&rsquo;s Infrastructure with{" "}
-              <span className="text-accent">Digital Precision</span>
-            </h1>
-
-            <p className="max-w-2xl text-pretty text-lg leading-relaxed text-foreground/70">
-              RDC Concrete is India&rsquo;s largest independent, non-cement backed
-              ready-mixed concrete manufacturer — engineering high-performance
-              concrete solutions delivered across the nation with real-time
-              tracking and uncompromising quality.
-            </p>
-
-            <div className="flex flex-wrap items-center gap-4">
-              <Link
-                href="/ready-mixed-concrete"
-                className="inline-flex h-12 items-center justify-center rounded-full bg-accent px-6 text-sm font-semibold text-accent-contrast transition-transform hover:-translate-y-0.5"
-              >
-                Explore Our Concrete
-              </Link>
-              <Link
-                href="/contact"
-                className="inline-flex h-12 items-center justify-center rounded-full border border-border px-6 text-sm font-semibold transition-colors hover:border-accent hover:text-accent"
-              >
-                Find a Plant
-              </Link>
-            </div>
-          </div>
-        </Container>
-      </section>
+      <CinematicHero />
 
       {/* Stats band */}
       <section className="border-b border-border bg-surface">
@@ -73,6 +31,37 @@ export default function Home() {
           </div>
         </Container>
       </section>
+
+      {/* Product world selector */}
+      <Section>
+        <Reveal>
+          <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">
+            A solution for every pour
+          </h2>
+          <p className="mt-3 max-w-xl text-foreground/70">
+            Explore a few of our flagship solutions — each engineered for a
+            specific performance need.
+          </p>
+        </Reveal>
+        <div className="mt-10">
+          <ProductWorld />
+        </div>
+      </Section>
+
+      {/* Production process — scroll storytelling */}
+      <Section surface bordered>
+        <Reveal>
+          <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">
+            From raw material to precision pour
+          </h2>
+          <p className="mt-3 max-w-xl text-foreground/70">
+            Every load follows the same disciplined, digitally-tracked journey.
+          </p>
+        </Reveal>
+        <div className="mt-12">
+          <ProcessScroll />
+        </div>
+      </Section>
 
       {/* Capabilities preview */}
       <Section>
@@ -117,11 +106,11 @@ export default function Home() {
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
               <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">
-                A solution for every pour
+                {products.length}+ specialty concrete solutions
               </h2>
               <p className="mt-3 max-w-xl text-foreground/70">
-                {products.length}+ specialty concrete solutions, engineered to
-                Indian Standards for the most demanding applications.
+                Engineered to Indian Standards for the most demanding
+                applications.
               </p>
             </div>
             <Link
