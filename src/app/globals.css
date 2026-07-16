@@ -1,0 +1,117 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+  RDC Concrete — Design Tokens
+  --------------------------------------------------------------
+  Starting palette for the immersive redesign. Values are intentionally
+  easy to swap once final brand direction / photography is confirmed.
+
+  Palette rationale:
+  - Concrete-inspired neutral scale (warm-tinted grays) for structure.
+  - A single strong industrial accent (RDC's rebrand leans red/orange)
+    used sparingly for emphasis, CTAs, and active states.
+  - Full light + dark support via @media + [data-theme] override hooks.
+*/
+
+:root {
+  /* Neutral "concrete" scale */
+  --concrete-50: #f6f6f4;
+  --concrete-100: #ececea;
+  --concrete-200: #d8d7d2;
+  --concrete-300: #b8b6ae;
+  --concrete-400: #918e84;
+  --concrete-500: #6f6c63;
+  --concrete-600: #57544d;
+  --concrete-700: #45423d;
+  --concrete-800: #2c2a27;
+  --concrete-900: #1a1917;
+  --concrete-950: #0e0d0c;
+
+  /* Brand accent (industrial red) */
+  --accent-400: #ff5a3c;
+  --accent-500: #e8412a;
+  --accent-600: #c23320;
+
+  /* Semantic tokens — light theme defaults */
+  --background: var(--concrete-50);
+  --foreground: var(--concrete-900);
+  --surface: #ffffff;
+  --surface-muted: var(--concrete-100);
+  --border: var(--concrete-200);
+  --accent: var(--accent-500);
+  --accent-contrast: #ffffff;
+
+  /* Spacing / rhythm helpers */
+  --section-padding-block: clamp(4rem, 8vw, 9rem);
+  --content-max: 80rem;
+  --radius: 0.5rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --background: var(--concrete-950);
+    --foreground: var(--concrete-100);
+    --surface: var(--concrete-900);
+    --surface-muted: var(--concrete-800);
+    --border: var(--concrete-700);
+    --accent: var(--accent-400);
+    --accent-contrast: var(--concrete-950);
+  }
+}
+
+/* Explicit theme overrides (win over the media query in both directions) */
+:root[data-theme="dark"] {
+  --background: var(--concrete-950);
+  --foreground: var(--concrete-100);
+  --surface: var(--concrete-900);
+  --surface-muted: var(--concrete-800);
+  --border: var(--concrete-700);
+  --accent: var(--accent-400);
+  --accent-contrast: var(--concrete-950);
+}
+
+/* (Token → Tailwind mapping lives in tailwind.config.ts under theme.extend) */
+
+/* Default any bare `border` utility to the themed border color. */
+@layer base {
+  *,
+  ::before,
+  ::after {
+    border-color: var(--border);
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans-stack, ui-sans-serif, system-ui, sans-serif);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Respect users who prefer reduced motion, globally. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Visible focus for keyboard users */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
