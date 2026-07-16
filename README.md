@@ -37,4 +37,17 @@ src/
 
 ## Status
 
-**Phase 1 — Foundation (complete):** design tokens (light/dark), typography, navigation shell (accessible header with dropdowns + mobile menu, footer), responsive/reduced-motion baseline, and a branded placeholder homepage. Cinematic hero, product-world scenes, and page transitions arrive in later phases per the audit plan.
+**Phase 1 — Foundation (complete):** design tokens (light/dark), typography, navigation shell (accessible header with dropdowns + mobile menu, footer), responsive/reduced-motion baseline.
+
+**Phase 2/3 — Inner pages & content (complete):** all core routes built from the current rdc.in information architecture, driven by a typed content layer (`src/content/`):
+
+- Home, About (vision/values/leadership), Ready Mixed Concrete (18 solutions)
+- Capabilities: Operations, Quality, People, Service, Digitization
+- Products & Services: Transport & Pumping, Technical Services, FAQs (with FAQ structured data)
+- Contact & Plant Locations (interactive zone filter), Careers, Suppliers (form), CSR Policy, CSR Activities, Company News
+- Investor Relations hub + 6 subpages, legal/resources pages, HTML sitemap
+- `sitemap.xml` + `robots.txt` (generated), custom 404, and a Framer-Motion route-transition + scroll-reveal system (reduced-motion aware)
+
+**32 routes**, all statically prerendered. The cinematic hero and product-world scene system arrive in a later phase per the audit plan.
+
+> Pages whose authoritative text is business-owned (investor-relations documents, legal policies, full CSR write-ups) use a clearly-marked "content pending" placeholder so nothing 404s while the real content is supplied.

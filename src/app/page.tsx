@@ -1,18 +1,16 @@
 import Link from "next/link";
-
-const stats = [
-  { value: "140+", label: "RMC plants across India" },
-  { value: "1993", label: "Pioneering RMC since" },
-  { value: "#2", label: "RMC company by revenue (FY25)" },
-  { value: "18+", label: "Specialty concrete solutions" },
-];
+import { Section } from "@/components/ui/Section";
+import { Container } from "@/components/ui/Container";
+import { Reveal } from "@/components/ui/Reveal";
+import { CTASection } from "@/components/ui/CTASection";
+import { companyFacts, capabilities } from "@/content/company";
+import { products } from "@/content/products";
 
 export default function Home() {
   return (
     <>
       {/* Hero — placeholder for the Phase 4 cinematic scene system */}
-      <section className="relative overflow-hidden">
-        {/* Layered concrete-tone backdrop (stand-in for the future 2.5D hero) */}
+      <section className="relative overflow-hidden border-b border-border">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 -z-10"
@@ -21,10 +19,7 @@ export default function Home() {
               "radial-gradient(120% 80% at 50% 0%, var(--surface-muted) 0%, var(--background) 60%)",
           }}
         />
-        <div
-          className="mx-auto px-4 sm:px-6 lg:px-8"
-          style={{ maxWidth: "var(--content-max)" }}
-        >
+        <Container>
           <div className="flex flex-col items-start gap-8 py-24 sm:py-32 lg:py-40">
             <span className="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3 py-1 text-xs font-medium uppercase tracking-wider text-foreground/60">
               <span className="h-1.5 w-1.5 rounded-full bg-accent" />
@@ -58,44 +53,105 @@ export default function Home() {
               </Link>
             </div>
           </div>
-        </div>
+        </Container>
       </section>
 
       {/* Stats band */}
-      <section className="border-y border-border bg-surface">
-        <div
-          className="mx-auto grid grid-cols-2 gap-8 px-4 py-14 sm:px-6 lg:grid-cols-4 lg:px-8"
-          style={{ maxWidth: "var(--content-max)" }}
-        >
-          {stats.map((stat) => (
-            <div key={stat.label}>
-              <div className="text-4xl font-semibold tracking-tight text-accent">
-                {stat.value}
-              </div>
-              <div className="mt-2 text-sm text-foreground/60">{stat.label}</div>
-            </div>
-          ))}
-        </div>
+      <section className="border-b border-border bg-surface">
+        <Container>
+          <div className="grid grid-cols-2 gap-8 py-14 lg:grid-cols-4">
+            {companyFacts.map((stat) => (
+              <Reveal key={stat.label}>
+                <div className="text-4xl font-semibold tracking-tight text-accent">
+                  {stat.value}
+                </div>
+                <div className="mt-2 text-sm text-foreground/60">
+                  {stat.label}
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </Container>
       </section>
 
-      {/* Foundation notice — internal marker, removed once real sections land */}
-      <section
-        className="mx-auto px-4 py-20 sm:px-6 lg:px-8"
-        style={{ maxWidth: "var(--content-max)" }}
-      >
-        <div className="rounded-xl border border-dashed border-border bg-surface-muted/40 p-8">
-          <h2 className="text-sm font-semibold uppercase tracking-wider text-foreground/50">
-            Phase 1 · Foundation
-          </h2>
-          <p className="mt-3 max-w-2xl text-pretty text-foreground/70">
-            This is the design-token and layout foundation for the immersive RDC
-            redesign — brand palette, typography, navigation shell, and a
-            responsive, accessible baseline are in place. The cinematic hero,
-            product-world scenes, and page-transition system arrive in later
-            phases per the audit plan.
-          </p>
+      {/* Capabilities preview */}
+      <Section>
+        <Reveal>
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">
+                Built on capability
+              </h2>
+              <p className="mt-3 max-w-xl text-foreground/70">
+                From automated plants to in-house digital systems, our
+                capabilities set the standard for the industry.
+              </p>
+            </div>
+          </div>
+        </Reveal>
+
+        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {capabilities.map((cap, i) => (
+            <Reveal key={cap.slug} delay={(i % 3) * 0.05}>
+              <Link
+                href={`/${cap.slug}`}
+                className="group flex h-full flex-col rounded-xl border border-border bg-surface p-6 transition-colors hover:border-accent"
+              >
+                <div className="mb-4 h-1 w-10 rounded-full bg-accent transition-all group-hover:w-16" />
+                <h3 className="text-lg font-semibold">{cap.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-foreground/70">
+                  {cap.summary}
+                </p>
+                <span className="mt-4 text-sm font-medium text-accent">
+                  Learn more <span aria-hidden="true">→</span>
+                </span>
+              </Link>
+            </Reveal>
+          ))}
         </div>
-      </section>
+      </Section>
+
+      {/* Products teaser */}
+      <Section surface bordered>
+        <Reveal>
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">
+                A solution for every pour
+              </h2>
+              <p className="mt-3 max-w-xl text-foreground/70">
+                {products.length}+ specialty concrete solutions, engineered to
+                Indian Standards for the most demanding applications.
+              </p>
+            </div>
+            <Link
+              href="/ready-mixed-concrete"
+              className="text-sm font-medium text-accent hover:underline"
+            >
+              View all solutions <span aria-hidden="true">→</span>
+            </Link>
+          </div>
+        </Reveal>
+
+        <div className="mt-10 flex flex-wrap gap-3">
+          {products.slice(0, 10).map((p) => (
+            <span
+              key={p.slug}
+              className="rounded-full border border-border bg-background px-4 py-2 text-sm text-foreground/80"
+            >
+              {p.name}
+            </span>
+          ))}
+          <Link
+            href="/ready-mixed-concrete"
+            className="rounded-full border border-accent px-4 py-2 text-sm font-medium text-accent"
+          >
+            +{products.length - 10} more
+          </Link>
+        </div>
+      </Section>
+
+      <CTASection />
     </>
   );
 }
