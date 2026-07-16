@@ -1,0 +1,163 @@
+/*
+  RDC Art Direction — Phase 4.6 RESET
+  ------------------------------------------------------------------
+  Corrects the rejected neon-green cyberpunk direction.
+
+  Identity: "Engineering strength, precision and material intelligence."
+
+  Palette (per brief): RDC red primary, deep charcoal/black, warm concrete
+  grey, cement white/off-white, muted mineral brown. Green is reserved ONLY
+  for sustainability accents — never dominant.
+
+  NOTE ON RED: RDC's older on-site assets (green-drum mixer logo) contain no
+  red to sample; the 2023 rebrand introduced a red. The value below is a
+  considered industrial RDC red to be confirmed against the official rebrand
+  brand guide. Flagged in docs/PHASE_4_6_ASSET_USAGE.md.
+*/
+
+.rdc-ad {
+  /* Brand red */
+  --ad-red: #c8362a;         /* primary industrial RDC red (confirm vs guide) */
+  --ad-red-bright: #e24a34;
+  --ad-red-deep: #8f2318;
+
+  /* Charcoal / black structure */
+  --ad-black: #0c0b0a;
+  --ad-charcoal-900: #16140f;
+  --ad-charcoal-800: #201d18;
+  --ad-charcoal-700: #2b2721;
+
+  /* Concrete / mineral */
+  --ad-concrete-600: #4a463f;
+  --ad-concrete-500: #6d675c;
+  --ad-concrete-400: #928b7d;
+  --ad-concrete-300: #b4ac9c;
+  --ad-mineral-brown: #6a5844;
+  --ad-mineral-brown-light: #97836a;
+
+  /* Cement whites */
+  --ad-cement: #ece7dd;
+  --ad-cement-soft: #d8d2c6;
+  --ad-off-white: #f4f1ea;
+
+  /* Sustainability green — accent ONLY */
+  --ad-sustain: #4b7d53;
+
+  /* Semantic */
+  --ad-bg: var(--ad-charcoal-900);
+  --ad-fg: var(--ad-off-white);
+  --ad-accent: var(--ad-red);
+
+  color: var(--ad-fg);
+  background: var(--ad-bg);
+  font-feature-settings: "ss01";
+}
+
+/* Typography — industrial, confident, legible */
+.ad-display {
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  line-height: 0.98;
+  text-wrap: balance;
+}
+.ad-eyebrow {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--ad-red-bright);
+}
+
+/* Concrete grain — subtle, physical (not glow) */
+.ad-grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.08;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  z-index: 2;
+}
+
+/* Directional light + floor vignette for depth */
+.ad-vignette::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(80% 60% at 70% 25%, rgba(255, 238, 210, 0.12) 0%, transparent 55%),
+    radial-gradient(120% 90% at 50% 100%, rgba(0, 0, 0, 0.6) 0%, transparent 60%);
+  z-index: 1;
+}
+
+/* CTAs */
+.ad-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 3rem;
+  padding: 0 1.6rem;
+  border-radius: 4px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--ad-off-white);
+  background: var(--ad-red);
+  box-shadow: 0 10px 30px -12px var(--ad-red-deep);
+  transition: transform 0.2s, background 0.2s;
+}
+.ad-cta:hover {
+  transform: translateY(-2px);
+  background: var(--ad-red-bright);
+}
+.ad-cta-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 3rem;
+  padding: 0 1.6rem;
+  border-radius: 4px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--ad-fg);
+  border: 1px solid color-mix(in srgb, var(--ad-cement) 30%, transparent);
+  transition: border-color 0.2s, color 0.2s;
+}
+.ad-cta-ghost:hover {
+  border-color: var(--ad-red-bright);
+  color: var(--ad-red-bright);
+}
+
+/* Tabs */
+.ad-tab {
+  padding: 0.6rem 1.1rem;
+  border-radius: 4px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--ad-concrete-300);
+  border: 1px solid transparent;
+  transition: all 0.2s;
+}
+.ad-tab[aria-selected="true"] {
+  color: var(--ad-off-white);
+  background: color-mix(in srgb, var(--ad-red) 22%, transparent);
+  border-color: color-mix(in srgb, var(--ad-red) 55%, transparent);
+}
+.ad-tab:hover:not([aria-selected="true"]) {
+  color: var(--ad-off-white);
+}
+
+/* Frame label chips for storyboards */
+.ad-frame-num {
+  display: inline-grid;
+  place-items: center;
+  height: 1.5rem;
+  width: 1.5rem;
+  border-radius: 999px;
+  background: var(--ad-red);
+  color: var(--ad-off-white);
+  font-size: 0.72rem;
+  font-weight: 700;
+}

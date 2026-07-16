@@ -1,0 +1,172 @@
+/*
+  RDC Experience — Art Direction (Phase 4.5)
+  ----------------------------------------------------------------
+  "Precision engineering expressed as an interactive concrete world."
+
+  Palette anchored on the REAL RDC brand green (#00b51a, sampled from the
+  mixer drum) but treated for premium depth: vivid green reserved for
+  emissive accents/light, with a deep forest-green atmosphere and
+  mineral/concrete darks carrying the environment.
+
+  This scope is deliberately isolated to the prototype route so it can be
+  reviewed without affecting the live site's tokens.
+*/
+
+.rdc-xp {
+  /* Brand */
+  --xp-green: #00b51a; /* real RDC drum green — emissive/accent only */
+  --xp-green-bright: #35e04b;
+  --xp-green-deep: #0a3d1e; /* forest atmosphere */
+  --xp-green-abyss: #041a0e;
+
+  /* Mineral / concrete */
+  --xp-mineral-900: #0b0f0d; /* near-black green-tinted */
+  --xp-mineral-800: #12181500;
+  --xp-concrete-700: #2a2d29;
+  --xp-concrete-500: #4a4d47;
+  --xp-concrete-300: #8b8d84;
+  --xp-concrete-warm: #b9a98f; /* warm concrete highlight */
+  --xp-bone: #e9e6de;
+
+  /* Semantic */
+  --xp-bg: var(--xp-mineral-900);
+  --xp-fg: var(--xp-bone);
+  --xp-accent: var(--xp-green);
+
+  color: var(--xp-fg);
+  background: var(--xp-bg);
+  font-feature-settings: "ss01", "cv01";
+}
+
+/* Cinematic type treatment */
+.rdc-xp .xp-display {
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 0.95;
+  text-wrap: balance;
+}
+
+.rdc-xp .xp-eyebrow {
+  font-size: 0.75rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--xp-green-bright) 70%, var(--xp-bone));
+}
+
+/* Subtle concrete grain overlay (procedural, no asset) */
+.xp-grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.06;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  z-index: 1;
+}
+
+/* Directional vignette to focus the eye */
+.xp-vignette::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    130% 100% at 50% 35%,
+    transparent 40%,
+    rgba(0, 0, 0, 0.55) 100%
+  );
+  z-index: 1;
+}
+
+/* Discreet control chips */
+.xp-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  height: 2.25rem;
+  padding: 0 0.9rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--xp-fg);
+  background: color-mix(in srgb, var(--xp-mineral-900) 55%, transparent);
+  border: 1px solid color-mix(in srgb, var(--xp-bone) 18%, transparent);
+  backdrop-filter: blur(8px);
+  transition: border-color 0.2s, color 0.2s;
+}
+.xp-chip:hover {
+  border-color: color-mix(in srgb, var(--xp-green-bright) 60%, transparent);
+  color: var(--xp-green-bright);
+}
+
+/* Primary CTA — solid brand green with weight */
+.xp-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 3rem;
+  padding: 0 1.6rem;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: #04140a;
+  background: var(--xp-green);
+  box-shadow: 0 8px 30px -8px color-mix(in srgb, var(--xp-green) 70%, transparent);
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+.xp-cta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 40px -8px color-mix(in srgb, var(--xp-green) 80%, transparent);
+}
+
+.xp-cta-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 3rem;
+  padding: 0 1.6rem;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--xp-fg);
+  border: 1px solid color-mix(in srgb, var(--xp-bone) 30%, transparent);
+  transition: border-color 0.25s, color 0.25s;
+}
+.xp-cta-ghost:hover {
+  border-color: var(--xp-green-bright);
+  color: var(--xp-green-bright);
+}
+
+/* Scroll indicator */
+.xp-scroll-hint {
+  width: 1px;
+  height: 3rem;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    color-mix(in srgb, var(--xp-green-bright) 80%, transparent)
+  );
+  position: relative;
+  overflow: hidden;
+}
+.xp-scroll-hint::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 40%;
+  background: var(--xp-green-bright);
+  animation: xp-scroll 2.2s ease-in-out infinite;
+}
+@keyframes xp-scroll {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(350%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .xp-scroll-hint::after {
+    animation: none;
+  }
+}
