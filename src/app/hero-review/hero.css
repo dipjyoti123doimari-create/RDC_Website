@@ -1,0 +1,138 @@
+/*
+  RDC Static Hero — Phase 4.7
+  ----------------------------------------------------------------
+  Locked direction: MIXER WORLD. Premium industrial art direction on RDC's
+  real GREEN/white/charcoal identity (not the neon-green that was rejected —
+  green here is deep, industrial, restrained, tied to the real silo tops and
+  mixer drum).
+
+  "Concrete, engineered to move India."
+*/
+
+.rdc-hero {
+  /* RDC green — industrial, restrained (not neon) */
+  --h-green: #1f7a44;         /* deep RDC industrial green */
+  --h-green-bright: #33a862;  /* accent highlight */
+  --h-green-deep: #0e3d22;
+
+  /* Structure */
+  --h-black: #0a0d0b;
+  --h-charcoal-900: #10140f;
+  --h-charcoal-800: #181d16;
+  --h-charcoal-700: #232a20;
+
+  /* Concrete / mineral */
+  --h-concrete-500: #6a6d63;
+  --h-concrete-400: #8f9184;
+  --h-concrete-300: #b4b6a8;
+
+  /* Whites */
+  --h-cement: #eef0ea;
+  --h-off-white: #f6f7f2;
+
+  --h-bg: var(--h-charcoal-900);
+  --h-fg: var(--h-off-white);
+
+  color: var(--h-fg);
+  background: var(--h-bg);
+  font-feature-settings: "ss01";
+}
+
+.h-display {
+  font-weight: 680;
+  letter-spacing: -0.025em;
+  line-height: 0.96;
+  text-wrap: balance;
+}
+.h-eyebrow {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--h-green-bright);
+}
+
+/* Concrete grain — physical, subtle */
+.h-grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.07;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  z-index: 3;
+}
+
+/* CTAs */
+.h-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 3rem;
+  padding: 0 1.7rem;
+  border-radius: 4px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--h-off-white);
+  background: var(--h-green);
+  box-shadow: 0 12px 34px -14px var(--h-green);
+  transition: transform 0.2s, background 0.2s;
+}
+.h-cta:hover {
+  transform: translateY(-2px);
+  background: var(--h-green-bright);
+}
+.h-cta-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 3rem;
+  padding: 0 1.7rem;
+  border-radius: 4px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--h-fg);
+  border: 1px solid color-mix(in srgb, var(--h-cement) 28%, transparent);
+  transition: border-color 0.2s, color 0.2s;
+}
+.h-cta-ghost:hover {
+  border-color: var(--h-green-bright);
+  color: var(--h-green-bright);
+}
+
+/* Scroll cue */
+.h-scroll {
+  width: 1px;
+  height: 3rem;
+  background: linear-gradient(to bottom, transparent, var(--h-green-bright));
+  position: relative;
+  overflow: hidden;
+}
+.h-scroll::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 100%;
+  height: 40%;
+  background: var(--h-green-bright);
+  animation: hScroll 2.4s ease-in-out infinite;
+}
+@keyframes hScroll { 0% { transform: translateY(-100%); } 100% { transform: translateY(350%); } }
+
+/* stat divider chips */
+.h-stat-value {
+  font-weight: 680;
+  letter-spacing: -0.02em;
+  color: var(--h-off-white);
+}
+.h-stat-label {
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--h-concrete-400);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .h-scroll::after { animation: none; }
+}
