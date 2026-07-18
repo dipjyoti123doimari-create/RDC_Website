@@ -6,6 +6,7 @@ import { gsap } from "gsap";
 import { useImmersive } from "./store";
 import { worlds } from "./worlds";
 import { useCursor } from "./useCursor";
+import { armRmcTransition } from "@/rmc/transition";
 import { Loader } from "./scenes/Loader";
 import { Intro } from "./scenes/Intro";
 import { WorldScene } from "./scenes/WorldScene";
@@ -91,12 +92,17 @@ export function ImmersiveRoot({ debug = false }: { debug?: boolean }) {
   // ---- Discover transition: animate hero aside, then navigate (history-safe) ----
   const discover = useCallback(() => {
     const world = worlds[activeWorld];
+    // Arm the shared page transition when heading into the RMC product world,
+    // so that route continues the mixer instead of cold-loading (no white flash).
+    if (world.cta.href === "/ready-mixed-concrete") armRmcTransition();
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduced) { router.push(world.cta.href); return; }
     const scene = rootRef.current?.querySelector("[data-world-scene]");
     if (!scene) { router.push(world.cta.href); return; }
+    // Move the mixer toward the lower-left foreground as the bg expands — the
+    // RMC entry timeline picks up from a matching position.
     gsap.to(scene, {
-      x: -80, opacity: 0, scale: 0.98, duration: 0.5, ease: "power2.in",
+      x: -120, y: 40, scale: 1.04, opacity: 0, duration: 0.6, ease: "power2.inOut",
       onComplete: () => router.push(world.cta.href),
     });
   }, [activeWorld, router]);

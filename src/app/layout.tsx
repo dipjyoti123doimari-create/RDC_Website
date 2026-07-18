@@ -70,11 +70,15 @@ export default function RootLayout({
           Skip to content
         </a>
         <SmoothScroll />
-        <SiteHeader />
+        <div data-site-chrome>
+          <SiteHeader />
+        </div>
         <main id="main-content" className="flex-1">
           {children}
         </main>
-        <SiteFooter />
+        <div data-site-chrome>
+          <SiteFooter />
+        </div>
       </body>
     </html>
   );
